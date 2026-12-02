@@ -1,6 +1,11 @@
 name: scrape-second-hand
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: 'id de un producto (vacío = todos)'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -16,7 +21,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install httpx pyyaml
-      - run: python second-hand/collect.py
+      - run: python second-hand/collect.py ${{ inputs.only && format('--only {0}', inputs.only) || '' }}
       - run: python second-hand/clean.py
       - name: Commit
         if: always()

@@ -73,3 +73,13 @@ products:
     scope:
       variant: "Super Dink 125"
       km: [20500, 30500]   # mismo rango que la K-XCT de Pablo (25.500 km ±5.000)
+
+  - id: snowboard-tabla
+    query: "tabla snowboard fijaciones"
+    min_price: 30      # por debajo: solo accesorio, tabla infantil o estafa (filtro de limpieza)
+    max_price: 250     # por encima: gama alta o casi nueva (filtro de limpieza)
+    distance_km: 200   # Barcelona + Pirineos/Andorra; la columna distance_km permite acotar luego
+    max_pages: 12
+    extractor: generic
+    scope:
+      conditions: [as_good_as_new, good, fair]   # fuera: nuevo y 'ha dado todo de sí'
