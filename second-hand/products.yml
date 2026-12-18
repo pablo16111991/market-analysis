@@ -83,3 +83,11 @@ products:
     extractor: generic
     scope:
       conditions: [as_good_as_new, good, fair]   # fuera: nuevo y 'ha dado todo de sí'
+
+  - id: nintendo-switch-2
+    query: "nintendo switch 2"
+    min_price: 250     # por debajo: juegos, accesorios, Switch 1 o estafa (filtro de limpieza)
+    max_price: 700     # por encima: packs grandes o reventa (filtro de limpieza)
+    max_pages: 12
+    extractor: generic   # toda España (se envía por correo)
+    # sin scope: el estado declarado viene vacío en 2/3 de los anuncios; se excluye new/un_opened en el análisis
