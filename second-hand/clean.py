@@ -65,6 +65,13 @@ def in_scope(r, sc):
             return 0
     if "conditions" in sc and r.get("condition") not in sc["conditions"]:
         return 0
+    if r.get("condition") in sc.get("conditions_exclude", []):
+        return 0
+    t = norm(r.get("title") or "")
+    if "title_include" in sc and not re.search(sc["title_include"], t):
+        return 0
+    if "title_exclude" in sc and re.search(sc["title_exclude"], t):
+        return 0
     if "year" in sc and not rng(r.get("year"), sc["year"]):
         return 0
     if "km" in sc and not rng(r.get("km"), sc["km"]):

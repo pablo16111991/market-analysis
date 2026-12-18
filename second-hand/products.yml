@@ -90,4 +90,8 @@ products:
     max_price: 700     # por encima: packs grandes o reventa (filtro de limpieza)
     max_pages: 12
     extractor: generic   # toda España (se envía por correo)
-    # sin scope: el estado declarado viene vacío en 2/3 de los anuncios; se excluye new/un_opened en el análisis
+    scope:
+      conditions_exclude: [new, un_opened]   # fuera: precintadas/nuevas (el estado viene vacío en 2/3 de los anuncios, por eso no es 'conditions')
+      title_include: "switch\\s*(2|ii)"
+      # solo la consola sola: fuera juegos, packs, lotes, accesorios, averiadas, otros modelos y las que se anuncian nuevas/precintadas (se mira solo el título)
+      title_exclude: "lote|funda|dock|solo juego|cambio|busco|averiad|roto|pieza|despiece|oled|lite|micro\\s*sd|tarjeta|pack|bundle|edicion|edition|juego|mando|pro controller|accesorio|\\+|zelda|mario|pok|donkey|kirby|star fox|hollow|metroid|fifa|resident|camara|camera|1tb|512|luigi|(?<!como )(?<!casi )nueva|precintad|sin estrenar|a estrenar|sin abrir"
